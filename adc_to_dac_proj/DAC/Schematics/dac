@@ -1,0 +1,59 @@
+// Generated for: spectre
+// Generated on: Nov 28 12:58:27 2026
+// Design library name: cadence
+// Design cell name: 4bit_dac
+// Design view name: schematic
+simulator lang=spectre
+global 0
+include "/home/work/gpdk090_v4.6/libs.oa22/gpdk090/../../models/spectre/gpdk090.scs" section=NN
+
+// Library name: cadence
+// Cell name: 2_1_mux
+// View name: schematic
+subckt cadence_2_1_mux_schematic I0 I1 S Vdd Y gnd
+    PM2 (net08 S Vdd Vdd) gpdk090_pmos1v w=(300n) l=100n as=84f ad=84f \
+        ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    PM1 (I0 S Y Vdd) gpdk090_pmos1v w=(300n) l=100n as=84f ad=84f ps=1.16u \
+        pd=1.16u m=(1)*(1) simM=(1)*(1)
+    PM0 (I1 net08 Y Vdd) gpdk090_pmos1v w=(300n) l=100n as=84f ad=84f \
+        ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM2 (net08 S gnd gnd) gpdk090_nmos1v w=(120n) l=100n as=69.6f ad=69.6f \
+        ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM1 (I0 net08 Y gnd) gpdk090_nmos1v w=(120n) l=100n as=69.6f ad=69.6f \
+        ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM0 (I1 S Y gnd) gpdk090_nmos1v w=(120n) l=100n as=69.6f ad=69.6f \
+        ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+ends cadence_2_1_mux_schematic
+// End of subcircuit definition.
+
+// Library name: cadence
+// Cell name: 4bit_dac
+// View name: schematic
+I24 (0 Vref UP3 vdd net025 0) cadence_2_1_mux_schematic
+I23 (0 Vref UP2 vdd net022 0) cadence_2_1_mux_schematic
+I20 (0 Vref UP1 vdd net018 0) cadence_2_1_mux_schematic
+I0 (0 Vref UP0 vdd net034 0) cadence_2_1_mux_schematic
+R8 (net08 0) resistor r=2M
+R7 (net022 net013) resistor r=2M
+R6 (net025 net015) resistor r=2M
+R5 (net018 net011) resistor r=2M
+R4 (net034 net08) resistor r=2M
+R3 (net08 net011) resistor r=1M
+R2 (net011 net013) resistor r=1M
+R1 (net013 net015) resistor r=1M
+R0 (net015 VX) resistor r=1M
+include "./_graphical_stimuli.scs"
+simulatorOptions options reltol=1e-3 vabstol=1e-6 iabstol=1e-12 temp=27 \
+    tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 maxnotes=5 maxwarns=5 \
+    digits=5 cols=80 pivrel=1e-3 sensfile="../psf/sens.output" \
+    checklimitdest=psf 
+tran tran stop=80n errpreset=moderate write="spectre.ic" \
+    writefinal="spectre.fc" annotate=status maxiters=5 
+finalTimeOP info what=oppoint where=rawfile
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts where=rawfile
+saveOptions options save=allpub
