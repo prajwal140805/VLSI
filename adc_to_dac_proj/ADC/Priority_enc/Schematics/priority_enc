@@ -1,0 +1,184 @@
+// Generated for: spectre
+// Generated on: Nov 29 01:03:48 2026
+// Design library name: cadence
+// Design cell name: priority_encoder
+// Design view name: schematic
+simulator lang=spectre
+global 0
+include "/home/work/gpdk090_v4.6/libs.oa22/gpdk090/../../models/spectre/gpdk090.scs" section=NN
+
+// Library name: cadence
+// Cell name: 8_OR
+// View name: schematic
+subckt cadence_8_OR_schematic gnd vdd x0 x1 x2 x3 x4 x5 x6 x7 y
+    NM8 (y net014 gnd gnd) gpdk090_nmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM7 (net014 x7 gnd gnd) gpdk090_nmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM6 (net014 x6 gnd gnd) gpdk090_nmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM5 (net014 x5 gnd gnd) gpdk090_nmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM4 (net014 x4 gnd gnd) gpdk090_nmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM3 (net014 x3 gnd gnd) gpdk090_nmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM2 (net014 x2 gnd gnd) gpdk090_nmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM1 (net014 x1 gnd gnd) gpdk090_nmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM0 (net014 x0 gnd gnd) gpdk090_nmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    PM8 (y net014 vdd vdd) gpdk090_pmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    PM7 (net014 x7 net40 vdd) gpdk090_pmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    PM6 (net40 x6 net38 vdd) gpdk090_pmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    PM5 (net38 x5 net36 vdd) gpdk090_pmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    PM4 (net36 x4 net34 vdd) gpdk090_pmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    PM3 (net34 x3 net32 vdd) gpdk090_pmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    PM2 (net32 x2 net30 vdd) gpdk090_pmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    PM1 (net30 x1 net28 vdd) gpdk090_pmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    PM0 (net28 x0 vdd vdd) gpdk090_pmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+ends cadence_8_OR_schematic
+// End of subcircuit definition.
+
+// Library name: cadence
+// Cell name: cmos_inverter
+// View name: schematic
+subckt cmos_inverter Vin Vout gnd vdd
+    NM0 (Vout Vin gnd gnd) gpdk090_nmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    PM0 (Vout Vin vdd vdd) gpdk090_pmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+ends cmos_inverter
+// End of subcircuit definition.
+
+// Library name: cadence
+// Cell name: nand_gate
+// View name: schematic
+subckt nand_gate A B gnd vdd vout
+    NM1 (vout B net9 gnd) gpdk090_nmos1v w=(120n) l=100n as=69.6f ad=69.6f \
+        ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM0 (net9 A gnd gnd) gpdk090_nmos1v w=(120n) l=100n as=69.6f ad=69.6f \
+        ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    PM1 (vout A vdd vdd) gpdk090_pmos1v w=(120n) l=100n as=69.6f ad=69.6f \
+        ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    PM0 (vout B vdd vdd) gpdk090_pmos1v w=(120n) l=100n as=69.6f ad=69.6f \
+        ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+ends nand_gate
+// End of subcircuit definition.
+
+// Library name: cadence
+// Cell name: and_gate
+// View name: schematic
+subckt and_gate A B gnd vdd vout
+    I2 (net13 vout gnd vdd) cmos_inverter
+    I3 (A B gnd vdd net13) nand_gate
+ends and_gate
+// End of subcircuit definition.
+
+// Library name: cadence
+// Cell name: inverter_adc
+// View name: schematic
+subckt inverter_adc in out
+    I0 (in out 0 net5) cmos_inverter
+    V0 (net5 0) vsource dc=2 type=dc
+ends inverter_adc
+// End of subcircuit definition.
+
+// Library name: cadence
+// Cell name: nor_gate
+// View name: schematic
+subckt nor_gate A B Vout gnd vdd
+    NM2 (Vout B gnd gnd) gpdk090_nmos1v w=(120n) l=100n as=69.6f ad=69.6f \
+        ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    NM3 (Vout A gnd gnd) gpdk090_nmos1v w=(120n) l=100n as=69.6f ad=69.6f \
+        ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    PM2 (Vout A net15 vdd) gpdk090_pmos1v w=(120n) l=100n as=69.6f \
+        ad=69.6f ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+    PM3 (net15 B vdd vdd) gpdk090_pmos1v w=(120n) l=100n as=69.6f ad=69.6f \
+        ps=1.16u pd=1.16u m=(1)*(1) simM=(1)*(1)
+ends nor_gate
+// End of subcircuit definition.
+
+// Library name: cadence
+// Cell name: or_gate
+// View name: schematic
+subckt or_gate A B gnd vdd vout
+    I0 (A B net13 gnd vdd) nor_gate
+    I1 (net13 vout gnd vdd) cmos_inverter
+ends or_gate
+// End of subcircuit definition.
+
+// Library name: cadence
+// Cell name: priority_encoder
+// View name: schematic
+I0 (gnd vdd p15 p14 p13 p12 p11 p10 p9 p8 y3) cadence_8_OR_schematic
+I1 (gnd vdd p15 p14 p13 p12 p7 p6 p5 p4 y2) cadence_8_OR_schematic
+I2 (gnd vdd p15 p14 p11 p10 p7 p6 p3 p2 y1) cadence_8_OR_schematic
+I3 (gnd vdd p15 p13 p11 p9 p7 p5 p3 p1 y0) cadence_8_OR_schematic
+I24 (net239 x13 gnd vdd p13) and_gate
+I27 (net237 x12 gnd vdd p12) and_gate
+I30 (net238 x11 gnd vdd p11) and_gate
+I33 (net234 x10 gnd vdd p10) and_gate
+I36 (net235 x9 gnd vdd p9) and_gate
+I39 (net236 x8 gnd vdd p8) and_gate
+I60 (net230 x7 gnd vdd p7) and_gate
+I63 (net231 x6 gnd vdd p6) and_gate
+I66 (net232 x5 gnd vdd p5) and_gate
+I69 (net233 x4 gnd vdd p4) and_gate
+I72 (net227 x3 gnd vdd p3) and_gate
+I75 (net228 x2 gnd vdd p2) and_gate
+I78 (net229 x1 gnd vdd p1) and_gate
+I21 (net205 x14 gnd vdd p14) and_gate
+I5 (x15 net205) inverter_adc
+I23 (net170 net239) inverter_adc
+I26 (net172 net237) inverter_adc
+I29 (net174 net238) inverter_adc
+I32 (net176 net234) inverter_adc
+I35 (net178 net235) inverter_adc
+I38 (net180 net236) inverter_adc
+I59 (net182 net230) inverter_adc
+I62 (net184 net231) inverter_adc
+I65 (net186 net232) inverter_adc
+I68 (net188 net233) inverter_adc
+I71 (net190 net227) inverter_adc
+I74 (net192 net228) inverter_adc
+I77 (net226 net229) inverter_adc
+I85 (net205 p15) inverter_adc
+I22 (x15 x14 gnd vdd net170) or_gate
+I25 (net170 x13 gnd vdd net172) or_gate
+I28 (net172 x12 gnd vdd net174) or_gate
+I31 (net174 x11 gnd vdd net176) or_gate
+I34 (net176 x10 gnd vdd net178) or_gate
+I37 (net178 x9 gnd vdd net180) or_gate
+I58 (net180 x8 gnd vdd net182) or_gate
+I61 (net182 x7 gnd vdd net184) or_gate
+I64 (net184 x6 gnd vdd net186) or_gate
+I67 (net186 x5 gnd vdd net188) or_gate
+I70 (net188 x4 gnd vdd net190) or_gate
+I73 (net190 x3 gnd vdd net192) or_gate
+I76 (net192 x2 gnd vdd net226) or_gate
+include "./_graphical_stimuli.scs"
+simulatorOptions options reltol=1e-3 vabstol=1e-6 iabstol=1e-12 temp=27 \
+    tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 maxnotes=5 maxwarns=5 \
+    digits=5 cols=80 pivrel=1e-3 sensfile="../psf/sens.output" \
+    checklimitdest=psf 
+tran tran stop=640n errpreset=moderate write="spectre.ic" \
+    writefinal="spectre.fc" annotate=status maxiters=5 
+finalTimeOP info what=oppoint where=rawfile
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts where=rawfile
+saveOptions options save=allpub
